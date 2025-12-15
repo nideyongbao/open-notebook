@@ -33,11 +33,11 @@ export function ProviderStatus({ providers }: ProviderStatusProps) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>AI Providers</CardTitle>
+        <CardTitle>AI 提供商</CardTitle>
         <CardDescription>
-          Configure providers through environment variables to enable their models. 
+          通过环境变量配置提供商以启用其模型。
           <span className="ml-1">
-            {providers.available.length} of {allProviders.length} configured
+            已配置 {providers.available.length} / {allProviders.length}
           </span>
         </CardDescription>
       </CardHeader>
@@ -49,15 +49,13 @@ export function ProviderStatus({ providers }: ProviderStatusProps) {
             return (
               <div
                 key={provider.name}
-                className={`flex items-center gap-3 rounded-lg border px-4 py-3 transition-colors ${
-                  provider.available ? 'bg-card' : 'bg-muted/40'
-                }`}
+                className={`flex items-center gap-3 rounded-lg border px-4 py-3 transition-colors ${provider.available ? 'bg-card' : 'bg-muted/40'
+                  }`}
               >
-                <div className={`flex items-center justify-center rounded-full p-1.5 ${
-                  provider.available
+                <div className={`flex items-center justify-center rounded-full p-1.5 ${provider.available
                     ? 'bg-emerald-100 text-emerald-600 dark:bg-emerald-900/20 dark:text-emerald-300'
                     : 'bg-muted-foreground/10 text-muted-foreground'
-                }`}>
+                  }`}>
                   {provider.available ? (
                     <Check className="h-3.5 w-3.5" />
                   ) : (
@@ -67,9 +65,8 @@ export function ProviderStatus({ providers }: ProviderStatusProps) {
 
                 <div className="flex min-w-0 flex-1 items-center justify-between gap-3">
                   <span
-                    className={`truncate text-sm font-medium capitalize ${
-                      !provider.available ? 'text-muted-foreground' : 'text-foreground'
-                    }`}
+                    className={`truncate text-sm font-medium capitalize ${!provider.available ? 'text-muted-foreground' : 'text-foreground'
+                      }`}
                   >
                     {provider.name}
                   </span>
@@ -83,12 +80,12 @@ export function ProviderStatus({ providers }: ProviderStatusProps) {
                           </Badge>
                         ))
                       ) : (
-                        <Badge variant="outline" className="text-xs">No models</Badge>
+                        <Badge variant="outline" className="text-xs">无模型</Badge>
                       )}
                     </div>
                   ) : (
                     <Badge variant="outline" className="text-xs text-muted-foreground border-dashed">
-                      Not configured
+                      未配置
                     </Badge>
                   )}
                 </div>
@@ -104,7 +101,7 @@ export function ProviderStatus({ providers }: ProviderStatusProps) {
               onClick={() => setExpanded((prev) => !prev)}
               className="text-sm font-medium text-primary hover:underline"
             >
-              {expanded ? 'See less' : `See all ${allProviders.length} providers`}
+              {expanded ? '收起' : `查看全部 ${allProviders.length} 个提供商`}
             </button>
           </div>
         ) : null}
@@ -116,7 +113,7 @@ export function ProviderStatus({ providers }: ProviderStatusProps) {
             rel="noopener noreferrer"
             className="text-sm text-primary hover:underline"
           >
-            Learn how to configure providers →
+            了解如何配置提供商 →
           </a>
         </div>
       </CardContent>

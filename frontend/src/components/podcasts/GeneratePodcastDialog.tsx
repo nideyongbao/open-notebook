@@ -32,8 +32,8 @@ import { Separator } from '@/components/ui/separator'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
 
 const SOURCE_MODES = [
-  { value: 'insights', label: 'Summary' },
-  { value: 'full', label: 'Full content' },
+  { value: 'insights', label: '摘要' },
+  { value: 'full', label: '完整内容' },
 ] as const
 
 type SourceMode = 'off' | 'insights' | 'full'
@@ -419,7 +419,7 @@ export function GeneratePodcastDialog({ open, onOpenChange }: GeneratePodcastDia
         parts.push(snippet)
       } catch (error) {
         console.error('Failed to build context for notebook', task.notebookId, error)
-        throw new Error('Failed to build context. Please review your selections.')
+        throw new Error('构建上下文失败。请检查您的选择。')
       }
     }
 
@@ -429,8 +429,8 @@ export function GeneratePodcastDialog({ open, onOpenChange }: GeneratePodcastDia
   const handleSubmit = useCallback(async () => {
     if (!selectedEpisodeProfile) {
       toast({
-        title: 'Episode profile required',
-        description: 'Select an episode profile before generating a podcast.',
+        title: '需要剧集配置',
+        description: '请先选择剧集配置再生成播客。',
         variant: 'destructive',
       })
       return
@@ -438,8 +438,8 @@ export function GeneratePodcastDialog({ open, onOpenChange }: GeneratePodcastDia
 
     if (!episodeName.trim()) {
       toast({
-        title: 'Episode name required',
-        description: 'Provide a name for the episode.',
+        title: '需要剧集名称',
+        description: '请为剧集提供一个名称。',
         variant: 'destructive',
       })
       return
@@ -450,8 +450,8 @@ export function GeneratePodcastDialog({ open, onOpenChange }: GeneratePodcastDia
       const content = await buildContentFromSelections()
       if (!content.trim()) {
         toast({
-          title: 'Add context',
-          description: 'Select at least one source or note to include in the episode.',
+          title: '添加内容',
+          description: '请至少选择一个来源或笔记以包含在剧集中。',
           variant: 'destructive',
         })
         return
@@ -475,8 +475,8 @@ export function GeneratePodcastDialog({ open, onOpenChange }: GeneratePodcastDia
     } catch (error) {
       console.error('Failed to generate podcast', error)
       toast({
-        title: 'Podcast generation failed',
-        description: error instanceof Error ? error.message : 'Please try again later.',
+        title: '播客生成失败',
+        description: error instanceof Error ? error.message : '请稍后再试。',
         variant: 'destructive',
       })
     } finally {
@@ -504,9 +504,9 @@ export function GeneratePodcastDialog({ open, onOpenChange }: GeneratePodcastDia
     }}>
       <DialogContent className="w-[80vw] max-w-[1080px] max-h-[90vh] overflow-hidden">
         <DialogHeader>
-          <DialogTitle>Generate Podcast Episode</DialogTitle>
+          <DialogTitle>生成播客剧集</DialogTitle>
           <DialogDescription>
-            Select the content to include and configure the episode details before generating a new podcast episode.
+            在生成新播客剧集之前，选择要包含的内容并配置剧集详情。
           </DialogDescription>
         </DialogHeader>
 
@@ -515,25 +515,24 @@ export function GeneratePodcastDialog({ open, onOpenChange }: GeneratePodcastDia
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-                  Content
+                  内容
                 </h3>
                 <p className="text-xs text-muted-foreground">
-                  Pick notebooks, sources, and notes to include in this episode.
+                  选择要包含在此剧集中的笔记本、来源和笔记。
                 </p>
               </div>
               <div className="flex items-center gap-2">
                 <Badge variant="outline">
-                  {selectedNotebookSummaries.reduce(
+                  已选择 {selectedNotebookSummaries.reduce(
                     (acc, summary) => acc + summary.sources + summary.notes,
                     0
-                  )}{' '}
-                  items selected
+                  )} 项
                 </Badge>
                 {(tokenCount > 0 || charCount > 0) && (
                   <span className="text-xs text-muted-foreground">
-                    {tokenCount > 0 && `${formatNumber(tokenCount)} tokens`}
+                    {tokenCount > 0 && `${formatNumber(tokenCount)} 令牌`}
                     {tokenCount > 0 && charCount > 0 && ' / '}
-                    {charCount > 0 && `${formatNumber(charCount)} chars`}
+                    {charCount > 0 && `${formatNumber(charCount)} 字符`}
                   </span>
                 )}
               </div>
@@ -542,11 +541,11 @@ export function GeneratePodcastDialog({ open, onOpenChange }: GeneratePodcastDia
             <div className="rounded-lg border bg-muted/30">
               {notebooksQuery.isLoading ? (
                 <div className="flex items-center justify-center py-16 text-sm text-muted-foreground">
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Loading notebooks
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" /> 加载笔记本中
                 </div>
               ) : notebooks.length === 0 ? (
                 <div className="p-6 text-sm text-muted-foreground">
-                  No notebooks found. Create a notebook and add content before generating a podcast.
+                  未找到笔记本。请先创建笔记本并添加内容，然后再生成播客。
                 </div>
               ) : (
                 <ScrollArea className="h-[60vh]">
@@ -594,12 +593,12 @@ export function GeneratePodcastDialog({ open, onOpenChange }: GeneratePodcastDia
                                   </p>
                                   <p className="text-xs text-muted-foreground">
                                     {summary.sources + summary.notes > 0
-                                      ? `${summary.sources} sources, ${summary.notes} notes`
-                                      : 'No content selected'}
+                                      ? `${summary.sources} 个来源, ${summary.notes} 个笔记`
+                                      : '未选择内容'}
                                   </p>
                                 </div>
                                 <Badge variant="outline" className="text-xs">
-                                  {sources.length} sources · {notes.length} notes
+                                  {sources.length} 个来源 · {notes.length} 个笔记
                                 </Badge>
                               </div>
                             </AccordionTrigger>
@@ -609,7 +608,7 @@ export function GeneratePodcastDialog({ open, onOpenChange }: GeneratePodcastDia
                               <div className="space-y-2">
                                 <div className="flex items-center justify-between">
                                   <h4 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                                    Sources
+                                    来源
                                   </h4>
                                   {sourcesQueries[index]?.isFetching && (
                                     <Loader2 className="h-3 w-3 animate-spin text-muted-foreground" />
@@ -617,7 +616,7 @@ export function GeneratePodcastDialog({ open, onOpenChange }: GeneratePodcastDia
                                 </div>
                                 {sources.length === 0 ? (
                                   <p className="text-xs text-muted-foreground">
-                                    No sources available in this notebook.
+                                    此笔记本中没有可用的来源。
                                   </p>
                                 ) : (
                                   <div className="space-y-2">
@@ -640,12 +639,12 @@ export function GeneratePodcastDialog({ open, onOpenChange }: GeneratePodcastDia
                                           />
                                           <div className="flex flex-1 flex-col gap-1">
                                             <span className="text-sm font-medium text-foreground">
-                                              {source.title || 'Untitled source'}
+                                              {source.title || '未命名来源'}
                                             </span>
                                             <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                                              <span>{source.asset?.url ? 'Link' : 'File'}</span>
+                                              <span>{source.asset?.url ? '链接' : '文件'}</span>
                                               <span>•</span>
-                                              <span>{source.embedded ? 'Embedded' : 'Not embedded'}</span>
+                                              <span>{source.embedded ? '已嵌入' : '未嵌入'}</span>
                                             </div>
                                           </div>
                                           <Select
@@ -660,7 +659,7 @@ export function GeneratePodcastDialog({ open, onOpenChange }: GeneratePodcastDia
                                             disabled={mode === 'off'}
                                           >
                                             <SelectTrigger className="w-[140px]">
-                                              <SelectValue placeholder="Select mode" />
+                                              <SelectValue placeholder="选择模式" />
                                             </SelectTrigger>
                                             <SelectContent>
                                               {SOURCE_MODES.map((option) => (
@@ -692,7 +691,7 @@ export function GeneratePodcastDialog({ open, onOpenChange }: GeneratePodcastDia
                                 </h4>
                                 {notes.length === 0 ? (
                                   <p className="text-xs text-muted-foreground">
-                                    No notes available in this notebook.
+                                    此笔记本中没有可用的笔记。
                                   </p>
                                 ) : (
                                   <div className="space-y-2">
@@ -715,10 +714,10 @@ export function GeneratePodcastDialog({ open, onOpenChange }: GeneratePodcastDia
                                           />
                                           <div className="flex flex-1 flex-col">
                                             <span className="text-sm font-medium text-foreground">
-                                              {note.title || 'Untitled note'}
+                                              {note.title || '未命名笔记'}
                                             </span>
                                             <span className="text-xs text-muted-foreground">
-                                              Updated {new Date(note.updated).toLocaleString()}
+                                              更新于 {new Date(note.updated).toLocaleString()}
                                             </span>
                                           </div>
                                         </div>
@@ -741,27 +740,27 @@ export function GeneratePodcastDialog({ open, onOpenChange }: GeneratePodcastDia
           <div className="space-y-6">
             <div className="space-y-3">
               <h3 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-                Episode Settings
+                剧集设置
               </h3>
               {episodeProfilesQuery.isLoading ? (
                 <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <Loader2 className="h-4 w-4 animate-spin" /> Loading episode profiles
+                  <Loader2 className="h-4 w-4 animate-spin" /> 加载剧集配置中
                 </div>
               ) : episodeProfiles.length === 0 ? (
                 <div className="rounded-lg border border-dashed bg-muted/30 p-4 text-sm text-muted-foreground">
-                  No episode profiles found. Create an episode profile before generating a podcast.
+                  未找到剧集配置。请先创建剧集配置，然后再生成播客。
                 </div>
               ) : (
                 <div className="space-y-4">
                   <div className="space-y-2">
-                    <Label htmlFor="episode_profile">Episode profile</Label>
+                    <Label htmlFor="episode_profile">剧集配置</Label>
                     <Select
                       value={episodeProfileId}
                       onValueChange={setEpisodeProfileId}
                       disabled={episodeProfiles.length === 0}
                     >
                       <SelectTrigger id="episode_profile">
-                        <SelectValue placeholder="Select an episode profile" />
+                        <SelectValue placeholder="选择剧集配置" />
                       </SelectTrigger>
                       <SelectContent>
                         {episodeProfiles.map((profile) => (
@@ -773,32 +772,32 @@ export function GeneratePodcastDialog({ open, onOpenChange }: GeneratePodcastDia
                     </Select>
                     {selectedEpisodeProfile && (
                       <p className="text-xs text-muted-foreground">
-                        Uses speaker profile <strong>{selectedEpisodeProfile.speaker_config}</strong>
+                        使用讲者配置 <strong>{selectedEpisodeProfile.speaker_config}</strong>
                       </p>
                     )}
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor="episode_name">Episode name</Label>
+                    <Label htmlFor="episode_name">剧集名称</Label>
                     <Input
                       id="episode_name"
                       value={episodeName}
                       onChange={(event) => setEpisodeName(event.target.value)}
-                      placeholder="e.g., AI and the Future of Work"
+                      placeholder="例如：AI与工作的未来"
                     />
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor="instructions">Additional instructions</Label>
+                    <Label htmlFor="instructions">附加指导</Label>
                     <Textarea
                       id="instructions"
                       value={instructions}
                       onChange={(event) => setInstructions(event.target.value)}
-                      placeholder="Any supplemental guidance to append to the episode briefing..."
+                      placeholder="追加到剧集简报的任何补充指导..."
                       rows={6}
                     />
                     <p className="text-xs text-muted-foreground">
-                      These instructions will be appended to the episode profile&apos;s default briefing.
+                      这些指导将追加到剧集配置的默认简报中。
                     </p>
                   </div>
                 </div>
@@ -814,19 +813,19 @@ export function GeneratePodcastDialog({ open, onOpenChange }: GeneratePodcastDia
               >
                 {isSubmitting ? (
                   <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Generating episode...
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" /> 生成剧集中...
                   </>
                 ) : (
-                  'Generate Podcast'
+                  '生成播客'
                 )}
               </Button>
               <p className="text-xs text-muted-foreground">
-                The episode will appear in the Episodes list once generation starts. Refresh the list to monitor progress.
+                开始生成后，剧集将出现在剧集列表中。刷新列表以监控进度。
               </p>
             </div>
           </div>
         </div>
       </DialogContent>
-    </Dialog>
+    </Dialog >
   )
 }

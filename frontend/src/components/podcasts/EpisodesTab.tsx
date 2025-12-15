@@ -16,27 +16,27 @@ const STATUS_ORDER: Array<{
   title: string
   description?: string
 }> = [
-  {
-    key: 'running',
-    title: 'Currently Processing',
-    description: 'Episodes that are actively generating assets.',
-  },
-  {
-    key: 'pending',
-    title: 'Queued / Pending',
-    description: 'Submitted episodes waiting to start processing.',
-  },
-  {
-    key: 'completed',
-    title: 'Completed Episodes',
-    description: 'Ready to review, download, or publish.',
-  },
-  {
-    key: 'failed',
-    title: 'Failed Episodes',
-    description: 'Episodes that encountered issues during generation.',
-  },
-]
+    {
+      key: 'running',
+      title: '正在处理',
+      description: '正在生成资产的集数。',
+    },
+    {
+      key: 'pending',
+      title: '队列中 / 待处理',
+      description: '已提交等待开始处理的集数。',
+    },
+    {
+      key: 'completed',
+      title: '已完成的集数',
+      description: '可以审查、下载或发布。',
+    },
+    {
+      key: 'failed',
+      title: '失败的集数',
+      description: '生成过程中遇到问题的集数。',
+    },
+  ]
 
 function SummaryBadge({ label, value }: { label: string; value: number }) {
   return (
@@ -75,14 +75,14 @@ export function EpisodesTab() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="space-y-1">
-          <h2 className="text-xl font-semibold">Episodes overview</h2>
+          <h2 className="text-xl font-semibold">集数概览</h2>
           <p className="text-sm text-muted-foreground">
-            Monitor podcast generation jobs and review the final artefacts.
+            监控播客生成任务并审查最终产出。
           </p>
         </div>
         <div className="flex items-center gap-2">
           <Button onClick={() => setShowGenerateDialog(true)}>
-            Generate Podcast
+            生成播客
           </Button>
           <Button
             variant="outline"
@@ -95,25 +95,25 @@ export function EpisodesTab() {
             ) : (
               <RefreshCcw className="mr-2 h-4 w-4" />
             )}
-            Refresh
+            刷新
           </Button>
         </div>
       </div>
 
       <div className="flex flex-wrap gap-2">
-        <SummaryBadge label="Total" value={statusCounts.total} />
-        <SummaryBadge label="Processing" value={statusCounts.running} />
-        <SummaryBadge label="Completed" value={statusCounts.completed} />
-        <SummaryBadge label="Failed" value={statusCounts.failed} />
-        <SummaryBadge label="Pending" value={statusCounts.pending} />
+        <SummaryBadge label="总计" value={statusCounts.total} />
+        <SummaryBadge label="处理中" value={statusCounts.running} />
+        <SummaryBadge label="已完成" value={statusCounts.completed} />
+        <SummaryBadge label="失败" value={statusCounts.failed} />
+        <SummaryBadge label="待处理" value={statusCounts.pending} />
       </div>
 
       {isError ? (
         <Alert variant="destructive">
           <AlertCircle className="h-4 w-4" />
-          <AlertTitle>Failed to load episodes</AlertTitle>
+          <AlertTitle>加载集数失败</AlertTitle>
           <AlertDescription>
-            We could not fetch the latest podcast episodes. Try again shortly.
+            无法获取最新的播客集数。请稍后重试。
           </AlertDescription>
         </Alert>
       ) : null}
@@ -121,15 +121,14 @@ export function EpisodesTab() {
       {isLoading ? (
         <div className="flex items-center gap-3 rounded-lg border border-dashed p-6 text-sm text-muted-foreground">
           <Loader2 className="h-4 w-4 animate-spin" />
-          Loading episodes…
+          正在加载集数…
         </div>
       ) : null}
 
       {emptyState ? (
         <div className="rounded-lg border border-dashed bg-muted/30 p-10 text-center">
           <p className="text-sm text-muted-foreground">
-            No podcast episodes yet. Generate your first one from the notebook or source
-            chat interfaces.
+            还没有播客集数。从笔记本或来源对话界面生成您的第一个播客。
           </p>
         </div>
       ) : null}

@@ -1,0 +1,43 @@
+# 🌐 远程服务器版 Docker Compose
+# 适用场景: 服务器、Raspberry Pi、NAS、Proxmox 或任何远程机器
+# 使用方法: docker compose -f docker-compose.remote.yml up -d
+#
+# ⚠️ 重要: 使用前必须修改以下配置:
+# 1. 在 docker.env 中设置 API_URL=http://YOUR_SERVER_IP:5055
+# 2. 将 YOUR_SERVER_IP 替换为服务器的实际 IP 地址或域名
+
+services:
+  surrealdb:
+    image: surrealdb/surrealdb:v2
+    volumes:
+      - ./surreal_data:/mydata
+    environment:
+      - SURREAL_EXPERIMENTAL_GRAPHQL=true
+    ports:
+      - "8000:8000"
+    command: start --log info --user root --pass root rocksdb:/mydata/mydatabase.db
+    pull_policy: always
+    user: root
+    restart: always
+
+  open_notebook:
+    image: lfnovo/open_notebook:v1-latest
+    ports:
+      - "8502:8502"  # Web UI
+      - "5055:5055"  # API
+    environment:
+      # 数据库连接 (使用 Docker 内部网络)
+      - SURREAL_URL=ws://surrealdb:8000/rpc
+      - SURREAL_USER=root
+      - SURREAL_PASSWORD=root
+      - SURREAL_NAMESPACE=open_notebook
+      - SURREAL_DATABASE=production
+      # ⚠️ 远程访问必须设置 API_URL
+      # 请在 docker.env 中设置: API_URL=http://YOUR_SERVER_IP:5055
+    env_file:
+      - ./docker.env
+    depends_on:
+      - surrealdb
+    volumes:
+      - ./notebook_data:/app/data
+    restart: always

@@ -35,7 +35,7 @@ export default function ModelsPage() {
       <AppShell>
         <div className="p-6">
           <div className="text-center py-12">
-            <p className="text-muted-foreground">Failed to load models data</p>
+            <p className="text-muted-foreground">加载模型数据失败</p>
           </div>
         </div>
       </AppShell>
@@ -48,51 +48,51 @@ export default function ModelsPage() {
         <div className="p-6 space-y-6">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-2xl font-bold">Model Management</h1>
+              <h1 className="text-2xl font-bold">模型设置</h1>
               <p className="text-muted-foreground mt-1">
-                Configure AI models for different purposes across Open Notebook
+                配置 Open Notebook 中不同用途的 AI 模型
               </p>
             </div>
             <Button variant="outline" size="sm" onClick={handleRefresh}>
               <RefreshCw className="h-4 w-4" />
             </Button>
-        </div>
-
-        <div className="grid gap-6">
-          {/* Provider Status */}
-          <ProviderStatus providers={providers} />
-
-          {/* Default Models */}
-          <DefaultModelsSection models={models} defaults={defaults} />
-
-          {/* Model Types */}
-          <div className="grid gap-6 lg:grid-cols-2">
-            <ModelTypeSection 
-              type="language" 
-              models={models} 
-              providers={providers}
-              isLoading={modelsLoading}
-            />
-            <ModelTypeSection 
-              type="embedding" 
-              models={models} 
-              providers={providers}
-              isLoading={modelsLoading}
-            />
-            <ModelTypeSection 
-              type="text_to_speech" 
-              models={models} 
-              providers={providers}
-              isLoading={modelsLoading}
-            />
-            <ModelTypeSection 
-              type="speech_to_text" 
-              models={models} 
-              providers={providers}
-              isLoading={modelsLoading}
-            />
           </div>
-        </div>
+
+          <div className="grid gap-6">
+            {/* Provider Status */}
+            <ProviderStatus providers={providers} />
+
+            {/* Default Models */}
+            <DefaultModelsSection models={models} defaults={defaults} />
+
+            {/* Model Types */}
+            <div className="grid gap-6 lg:grid-cols-2">
+              <ModelTypeSection
+                type="language"
+                models={models}
+                providers={providers}
+                isLoading={modelsLoading}
+              />
+              <ModelTypeSection
+                type="embedding"
+                models={models}
+                providers={providers}
+                isLoading={modelsLoading}
+              />
+              <ModelTypeSection
+                type="text_to_speech"
+                models={models}
+                providers={providers}
+                isLoading={modelsLoading}
+              />
+              <ModelTypeSection
+                type="speech_to_text"
+                models={models}
+                providers={providers}
+                isLoading={modelsLoading}
+              />
+            </div>
+          </div>
         </div>
       </div>
     </AppShell>

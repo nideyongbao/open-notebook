@@ -49,47 +49,47 @@ export default function NotebooksPage() {
     <AppShell>
       <div className="flex-1 overflow-y-auto">
         <div className="p-6 space-y-6">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-4">
-            <h1 className="text-2xl font-bold">Notebooks</h1>
-            <Button variant="outline" size="sm" onClick={() => refetch()}>
-              <RefreshCw className="h-4 w-4" />
-            </Button>
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-4">
+              <h1 className="text-2xl font-bold">笔记本</h1>
+              <Button variant="outline" size="sm" onClick={() => refetch()}>
+                <RefreshCw className="h-4 w-4" />
+              </Button>
+            </div>
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
+              <Input
+                value={searchTerm}
+                onChange={(event) => setSearchTerm(event.target.value)}
+                placeholder="搜索笔记本..."
+                className="w-full sm:w-64"
+              />
+              <Button onClick={() => setCreateDialogOpen(true)}>
+                <Plus className="h-4 w-4 mr-2" />
+                新建笔记本
+              </Button>
+            </div>
           </div>
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
-            <Input
-              value={searchTerm}
-              onChange={(event) => setSearchTerm(event.target.value)}
-              placeholder="Search notebooks..."
-              className="w-full sm:w-64"
+
+          <div className="space-y-8">
+            <NotebookList
+              notebooks={filteredActive}
+              isLoading={isLoading}
+              title="活跃笔记本"
+              emptyTitle={isSearching ? '没有匹配的笔记本' : undefined}
+              emptyDescription={isSearching ? '尝试使用不同的笔记本名称。' : undefined}
             />
-            <Button onClick={() => setCreateDialogOpen(true)}>
-              <Plus className="h-4 w-4 mr-2" />
-              New Notebook
-            </Button>
+
+            {hasArchived && (
+              <NotebookList
+                notebooks={filteredArchived}
+                isLoading={false}
+                title="已归档笔记本"
+                collapsible
+                emptyTitle={isSearching ? '没有匹配的已归档笔记本' : undefined}
+                emptyDescription={isSearching ? '修改搜索条件以查找已归档的笔记本。' : undefined}
+              />
+            )}
           </div>
-        </div>
-        
-        <div className="space-y-8">
-          <NotebookList 
-            notebooks={filteredActive} 
-            isLoading={isLoading}
-            title="Active Notebooks"
-            emptyTitle={isSearching ? 'No notebooks match your search' : undefined}
-            emptyDescription={isSearching ? 'Try using a different notebook name.' : undefined}
-          />
-          
-          {hasArchived && (
-            <NotebookList 
-              notebooks={filteredArchived} 
-              isLoading={false}
-              title="Archived Notebooks"
-              collapsible
-              emptyTitle={isSearching ? 'No archived notebooks match your search' : undefined}
-              emptyDescription={isSearching ? 'Modify your search to find archived notebooks.' : undefined}
-            />
-          )}
-        </div>
         </div>
       </div>
 
